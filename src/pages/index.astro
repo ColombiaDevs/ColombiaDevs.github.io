@@ -1,0 +1,231 @@
+---
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import { Hero } from '@/components/hero';
+import Button from '@/components/ui/form/Button/Button.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import BlogCard from '@/components/blog/BlogCard.astro';
+import { getCollection } from 'astro:content';
+import siteConfig from '@/config/site.config';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => {
+    if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
+    return b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf();
+  })
+  .slice(0, 3);
+---
+
+<LandingLayout
+  title={siteConfig.name}
+  description={siteConfig.description}
+  image={siteConfig.ogImage}
+  includePersonSchema={false}
+  includeProfessionalServiceSchema={false}
+>
+  <!-- Hero Section - Primary CTA to Community -->
+  <Hero layout="centered" size="xl" class="hero-dark-gradient" showScrollIndicator descriptionClass="max-w-2xl">
+    <Badge slot="badge" variant="brand" pill class="mb-2">
+      🇨🇴 Comunidad de Developers
+    </Badge>
+
+    <h1 slot="title">
+      <span class="text-foreground">El punto de encuentro para<br /></span>
+      <span class="bg-gradient-to-r from-brand-400 to-brand-500 bg-clip-text text-transparent">
+        developers en Colombia
+      </span>
+    </h1>
+
+    <p slot="description">
+      Aprende, comparte y crece con otros developers en Colombia. Desde tutoriales hasta
+      oportunidades de carrera, todo lo que necesitas en un solo lugar.
+    </p>
+
+    <Fragment slot="actions">
+      <Button size="lg" href={siteConfig.socialLinks[0]} target="_blank" rel="noopener noreferrer">
+        <Icon name="star" size="sm" />
+        Unirme a la comunidad →
+      </Button>
+      <Button size="lg" variant="outline" href="/blog">
+        <Icon name="book-open" size="sm" />
+        Ver artículos
+      </Button>
+    </Fragment>
+
+    <p class="text-xs text-foreground-muted mt-6">
+      Comunidad activa en Reddit • nuevas discusiones cada día
+    </p>
+  </Hero>
+
+  <!-- Diferencial Section -->
+  <div class="py-8 bg-background border-t border-border text-center">
+    <div class="mx-auto max-w-2xl px-6">
+      <p class="text-lg text-foreground-muted italic">
+        Sin humo. Sin gatekeeping. Solo developers ayudando a developers.
+      </p>
+    </div>
+  </div>
+
+  <!-- Three Pillars Section -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="mb-12 text-center" data-reveal>
+        <Badge variant="brand" pill class="mb-4">Lo que hacemos</Badge>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
+          Tres pilares de la comunidad
+        </h2>
+        <p class="text-lg text-foreground-muted mt-4 max-w-2xl mx-auto">
+          Todo en un lugar para crecer como developer
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3" data-reveal data-reveal-delay="1">
+        <!-- Aprende -->
+        <Card hover class="group">
+          <div class="mb-4">
+            <div class="inline-block p-3 bg-brand-500/10 rounded-lg text-brand-500 group-hover:bg-brand-500/20 transition-colors">
+              <Icon name="book-open" class="w-6 h-6" />
+            </div>
+          </div>
+          <h3 class="text-lg font-semibold text-foreground mb-2">Aprende 📚</h3>
+          <p class="text-foreground-muted">
+            Tutoriales, guías y recursos compartidos por la comunidad. Desde fundamentos hasta temas avanzados.
+          </p>
+          <div class="flex gap-2 mt-4">
+            <Badge size="sm">React</Badge>
+            <Badge size="sm">Node.js</Badge>
+            <Badge size="sm">Web</Badge>
+          </div>
+        </Card>
+
+        <!-- Comparte -->
+        <Card hover class="group">
+          <div class="mb-4">
+            <div class="inline-block p-3 bg-brand-500/10 rounded-lg text-brand-500 group-hover:bg-brand-500/20 transition-colors">
+              <Icon name="message-circle" class="w-6 h-6" />
+            </div>
+          </div>
+          <h3 class="text-lg font-semibold text-foreground mb-2">Comparte 🤝</h3>
+          <p class="text-foreground-muted">
+            Discusiones reales de developers. Aprende de otros, comparte experiencias y ayuda a la comunidad.
+          </p>
+          <div class="flex gap-2 mt-4">
+            <Badge size="sm">Community</Badge>
+            <Badge size="sm">Debates</Badge>
+            <Badge size="sm">Preguntas</Badge>
+          </div>
+        </Card>
+
+        <!-- Crece -->
+        <Card hover class="group">
+          <div class="mb-4">
+            <div class="inline-block p-3 bg-brand-500/10 rounded-lg text-brand-500 group-hover:bg-brand-500/20 transition-colors">
+              <Icon name="trending-up" class="w-6 h-6" />
+            </div>
+          </div>
+          <h3 class="text-lg font-semibold text-foreground mb-2">Crece 🚀</h3>
+          <p class="text-foreground-muted">
+            Oportunidades de carrera, networking y desarrollo profesional. Tu próximo proyecto está aquí.
+          </p>
+          <div class="flex gap-2 mt-4">
+            <Badge size="sm">Empleo</Badge>
+            <Badge size="sm">Freelance</Badge>
+            <Badge size="sm">Proyectos</Badge>
+          </div>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Section - Latest Posts -->
+  {posts.length > 0 && (
+    <section class="py-[var(--space-section-md)] bg-background border-t border-border">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="flex items-end justify-between mb-8" data-reveal>
+          <div>
+            <Badge variant="brand" pill class="mb-4">Blog</Badge>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
+              Últimos artículos
+            </h2>
+          </div>
+          <a href="/blog" class="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-brand-500 hover:text-brand-400 transition-colors">
+            Ver todos
+            <Icon name="arrow-right" size="sm" />
+          </a>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal data-reveal-delay="1">
+          {posts.map((post) => (
+            <BlogCard
+              title={post.data.title}
+              description={post.data.description}
+              href={`/blog/${post.id}`}
+              publishedAt={post.data.publishedAt}
+              tags={post.data.tags}
+              author={post.data.author}
+              image={post.data.image}
+              svgSlug={post.data.svgSlug}
+            />
+          ))}
+        </div>
+
+        <div class="flex sm:hidden justify-center mt-8">
+          <Button href="/blog" variant="outline">
+            Ver todos los artículos
+            <Icon name="arrow-right" size="sm" />
+          </Button>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Community CTA Section -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-4xl px-6" data-reveal>
+      <div class="rounded-xl border border-border bg-gradient-to-br from-brand-500/5 to-brand-500/0 p-8 md:p-12">
+        <div class="flex flex-col gap-6">
+          <div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
+              ¿Eres developer en Colombia?
+            </h2>
+            <p class="text-lg text-foreground-muted">
+              Conecta con miles de developers. Resuelve dudas, comparte proyectos y crece profesionalmente.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            {siteConfig.socialLinks && siteConfig.socialLinks[0] && (
+              <Button size="lg" href={siteConfig.socialLinks[0]} target="_blank" rel="noopener noreferrer">
+                <Icon name="star" size="sm" />
+                Unirme a la comunidad →
+              </Button>
+            )}
+            {siteConfig.socialLinks && siteConfig.socialLinks[1] && (
+              <Button size="lg" variant="outline" href={siteConfig.socialLinks[1]} target="_blank" rel="noopener noreferrer">
+                <Icon name="github" size="sm" />
+                GitHub
+              </Button>
+            )}
+            {siteConfig.socialLinks && siteConfig.socialLinks[2] && (
+              <Button size="lg" variant="outline" href={siteConfig.socialLinks[2]} target="_blank" rel="noopener noreferrer">
+                <Icon name="twitter" size="sm" />
+                Twitter
+              </Button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Growth Section -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-4xl px-6 text-center" data-reveal>
+      <Badge variant="brand" pill class="mb-4">Comunidad en crecimiento 🚀</Badge>
+      <p class="text-lg text-foreground-muted">
+        Developers colombianos compartiendo conocimiento todos los días.
+      </p>
+    </div>
+  </section>
+</LandingLayout>

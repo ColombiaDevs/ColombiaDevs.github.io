@@ -1,0 +1,137 @@
+/* =============================================================================
+   ColombiaDevs Theme - Dark-First Electric Indigo
+   =============================================================================
+   Single dark theme optimized for developer experience.
+   Based on #2F5BFF (electric indigo) with cool blue-black backgrounds.
+   
+   Philosophy: 
+   - Dark-first (primary experience)
+   - Tech aesthetic (VS Code, Slack, GitHub dark)
+   - No light mode fallback
+   - Consistent, no distractions
+   ============================================================================= */
+
+:root[data-theme="blue"],
+html[data-theme="blue"] {
+  /* -------------------------------------------------------------------------
+     ColombiaDevs Brand Colors - Electric Indigo
+     Primary: #2F5BFF | Secondary: #1E3ED8
+     No reds, no oranges, no warm tones
+     Color space: OKLCH (perceptual uniformity)
+     ------------------------------------------------------------------------- */
+  --brand-50:  oklch(97.5% 0.02  257);
+  --brand-100: oklch(95% 0.04    257);
+  --brand-200: oklch(89% 0.08    257);
+  --brand-300: oklch(81% 0.14    257);
+  --brand-400: oklch(72% 0.18    257);
+  --brand-500: oklch(63% 0.22    257);  /* #2F5BFF - Primary brand */
+  --brand-600: oklch(56% 0.20    257);  /* #1E3ED8 - Dark brand */
+  --brand-700: oklch(48% 0.17    257);
+  --brand-800: oklch(40% 0.14    257);
+  --brand-900: oklch(28% 0.10    257);
+
+  /* -------------------------------------------------------------------------
+     Dark Mode - THE ONLY MODE
+     Deep blue-black (#0F172A) backgrounds with bright text
+     Developer aesthetic: clean, focused, no distractions
+     ---------————————————————————————————————————————— */
+  --background: oklch(9% 0.015 257);           /* #0F172A - Main dark blue-black */
+  --background-secondary: oklch(13% 0.012 257);  /* #111827 - Slightly lighter */
+  --background-tertiary: oklch(17.5% 0.01 257);  /* Card backgrounds */
+  --background-elevated: oklch(13% 0.012 257);
+
+  --foreground: oklch(92% 0.008 257);          /* #F0F1F3 - Near white */
+  --foreground-secondary: oklch(84% 0.012 257); /* #E5E7EB - Light gray */
+  --foreground-muted: oklch(70% 0.01 257);     /* #8B95A8 - Muted gray */
+  --foreground-subtle: oklch(60% 0.008 257);   /* #6B7280 - Subtle gray */
+
+  --border: oklch(20% 0.012 257);
+  --border-strong: oklch(28% 0.01 257);
+  --border-subtle: oklch(14% 0.012 257);
+
+  --primary: oklch(94% 0.008 257);
+  --primary-hover: oklch(84% 0.01 257);
+  --primary-foreground: oklch(9% 0.015 257);
+
+  --secondary: oklch(17.5% 0.01 257);
+  --secondary-hover: oklch(23% 0.01 257);
+  --secondary-foreground: oklch(92% 0.01 257);
+
+  --accent: var(--brand-400);     /* Bright indigo on dark */
+  --accent-hover: var(--brand-500);
+  --accent-light: oklch(17% 0.08 257);
+
+  --muted: oklch(17.5% 0.01 257);
+  --muted-foreground: oklch(70% 0.01 257);
+
+  --card: oklch(13% 0.012 257);
+  --card-border: oklch(22% 0.012 257);
+
+  --input-bg: oklch(13% 0.012 257);
+  --input-border: oklch(28% 0.01 257);
+  --input-focus: var(--brand-400);
+
+  --ring: var(--brand-400);
+
+  /* Status colors + text contrast for dark backgrounds */
+  --success: oklch(75% 0.2 145);
+  --warning: oklch(80% 0.18 85);
+  --error: oklch(70% 0.25 25);
+
+  --destructive: oklch(65% 0.22 25);
+  --destructive-foreground: var(--gray-0);
+
+  --gradient-start: oklch(9% 0.015 257);
+  --gradient-end: oklch(12.5% 0.012 257);
+
+  --success-light: oklch(17% 0.05 145);
+  --warning-light: oklch(17% 0.05 85);
+  --error-light: oklch(17% 0.05 25);
+
+  /* Inverted sections (still dark, for contrast) */
+  --surface-invert: oklch(12.5% 0.012 257);
+  --surface-invert-secondary: oklch(16% 0.01 257);
+  --surface-invert-tertiary: oklch(21% 0.01 257);
+  --on-invert: oklch(94% 0.008 257);
+  --on-invert-secondary: oklch(74% 0.012 257);
+  --on-invert-muted: oklch(70% 0.01 257);
+  --border-invert: oklch(21% 0.01 257);
+  --border-invert-strong: oklch(29% 0.008 257);
+
+  /* -------------------------------------------------------------------------
+     Typography — Manrope (body) + Outfit (display) + JetBrains Mono (code)
+     Self-hosted via Fontsource (no CDN, CSP-safe)
+     ---------————————————————————————————————————————— */
+  --theme-font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --theme-font-display: 'Outfit Variable', 'Outfit', var(--theme-font-sans);
+  --theme-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace,
+    SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+  --theme-heading-weight: 700;
+  --theme-heading-tracking: -0.02em;
+  --theme-body-leading: 1.6;
+
+  /* -------------------------------------------------------------------------
+     Shadows - Indigo-tinted for depth and brand coherence
+     Subtle: system feels integrated
+     ---------————————————————————————————————————————— */
+  --theme-shadow-sm: 0 1px 3px oklch(9% 0.02 257 / 0.35);
+  --theme-shadow-md: 0 4px 12px oklch(10% 0.02 255 / 0.4),
+    0 0 1px oklch(10% 0.02 255 / 0.15);
+  --theme-shadow-lg: 0 8px 24px oklch(10% 0.02 255 / 0.45),
+    0 1px 2px oklch(50% 0.15 255 / 0.05);
+  --theme-shadow-xl: 0 24px 48px oklch(10% 0.02 255 / 0.55),
+    0 2px 4px oklch(50% 0.15 255 / 0.08);
+
+  /* -------------------------------------------------------------------------
+     Border Radii - Simple, consistent
+     ---------————————————————————————————————————————— */
+  --theme-radius-sm: 0.25rem;    /* 4px  */
+  --theme-radius-md: 0.375rem;   /* 6px  */
+  --theme-radius-lg: 0.5rem;     /* 8px  */
+  --theme-radius-xl: 0.625rem;   /* 10px */
+  --theme-radius-full: 9999px;
+}

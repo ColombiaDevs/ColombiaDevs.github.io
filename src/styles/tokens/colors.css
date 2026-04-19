@@ -1,0 +1,9 @@
+/* =============================================================================
+   ColombiaDevs Design Tokens - Colors
+   =============================================================================
+   Single dark-first theme based on electric indigo (#2F5BFF).
+   Developer-focused, tech aesthetic, coherent with ColombiaDevs brand.
+   ============================================================================= */
+
+@import './primitives.css';
+@import '../themes/blue.css';

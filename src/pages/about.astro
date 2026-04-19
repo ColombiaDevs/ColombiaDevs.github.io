@@ -1,0 +1,232 @@
+---
+/**
+ * About page - Community
+ * URL: /about
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { Hero } from '@/components/hero';
+import siteConfig from '@/config/site.config';
+---
+
+<PageLayout
+  title={`Sobre nosotros — ${siteConfig.name}`}
+  description="ColombiaDevs es una comunidad de desarrolladores colombianos donde aprendemos, colaboramos y crecemos juntos."
+  eagerReveal
+>
+  <Hero layout="centered" size="sm">
+    <Badge slot="badge" variant="brand" pill>
+      <Icon name="users" size="sm" />
+      Acerca de ColombiaDevs
+    </Badge>
+    <h1 slot="title">
+      Una comunidad de<br />
+      <span class="text-brand-500">desarrolladores colombianos</span>
+    </h1>
+
+    <p slot="description">
+      Somos una comunidad dedicada a conectar, inspirar y empoderar a desarrolladores de software en Colombia.
+      Juntos aprendemos, colaboramos en proyectos y nos ayudamos a crecer profesionalmente.
+    </p>
+  </Hero>
+
+  <!-- Misión y Visión -->
+  <section class="py-[var(--space-section-md)] bg-brand-500/8 dark:bg-background-secondary">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid gap-12 lg:grid-cols-2">
+        <!-- Misión -->
+        <div class="flex flex-col gap-4" data-reveal>
+          <div class="flex flex-col gap-6">
+            <Badge variant="brand" pill class="self-start">Nuestra misión</Badge>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground">
+              Conectar talento<br />
+              colombiano
+            </h2>
+          </div>
+          <p class="text-lg text-foreground-muted leading-relaxed">
+            Queremos crear un espacio inclusivo donde desarrolladores de todos los niveles
+            puedan compartir experiencias, conocimientos y oportunidades.
+            Creemos que juntos somos más fuertes.
+          </p>
+          <p class="text-lg text-foreground-muted leading-relaxed">
+            Nos enfocamos en fomentar la colaboración, el aprendizaje continuo
+            y el crecimiento profesional de nuestra comunidad.
+          </p>
+        </div>
+
+        <!-- Valores -->
+        <Card variant="elevated" padding="lg" class="flex flex-col" data-reveal data-reveal-delay="1">
+          <h3 class="text-xl font-semibold text-foreground mb-6">Nuestros valores</h3>
+          <div class="flex flex-col gap-4 flex-1">
+            <div class="flex items-start gap-3">
+              <Icon name="heart" class="w-5 h-5 text-brand-500 shrink-0 mt-1" />
+              <div>
+                <p class="font-semibold text-foreground">Inclusión</p>
+                <p class="text-sm text-foreground-muted">Todos somos bienvenidos</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <Icon name="lightbulb" class="w-5 h-5 text-brand-500 shrink-0 mt-1" />
+              <div>
+                <p class="font-semibold text-foreground">Innovación</p>
+                <p class="text-sm text-foreground-muted">Exploramos nuevas ideas</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <Icon name="handshake" class="w-5 h-5 text-brand-500 shrink-0 mt-1" />
+              <div>
+                <p class="font-semibold text-foreground">Colaboración</p>
+                <p class="text-sm text-foreground-muted">Crecemos juntos</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <Icon name="trending-up" class="w-5 h-5 text-brand-500 shrink-0 mt-1" />
+              <div>
+                <p class="font-semibold text-foreground">Crecimiento</p>
+                <p class="text-sm text-foreground-muted">Evolucionamos profesionalmente</p>
+              </div>
+            </div>
+          </div>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lo que hacemos -->
+  <section class="py-[var(--space-section-md)] border-t border-border">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="mb-12 text-center flex flex-col items-center gap-4" data-reveal>
+        <div class="flex flex-col items-center gap-6">
+          <Badge variant="brand" pill>Actividades</Badge>
+          <h2 class="font-display text-4xl font-bold text-foreground">
+            Lo que hacemos
+          </h2>
+        </div>
+        <p class="text-lg text-foreground-muted max-w-2xl mx-auto text-balance">
+          Desarrollamos iniciativas para conectar, aprender y crecer como comunidad de developers en Colombia.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal data-reveal-delay="1">
+        <Card hover>
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+              <Icon name="book-open" size="md" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-base font-semibold text-foreground">Educación</h3>
+              <p class="text-sm text-foreground-muted leading-relaxed mt-1.5">
+                Tutoriales, webinars y contenido educativo compartido por miembros de la comunidad.
+              </p>
+            </div>
+          </div>
+        </Card>
+
+        <Card hover>
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+              <Icon name="network" size="md" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-base font-semibold text-foreground">Networking</h3>
+              <p class="text-sm text-foreground-muted leading-relaxed mt-1.5">
+                Conecta con otros desarrolladores y expande tu red profesional.
+              </p>
+            </div>
+          </div>
+        </Card>
+
+        <Card hover>
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+              <Icon name="code" size="md" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-base font-semibold text-foreground">Proyectos Abiertos</h3>
+              <p class="text-sm text-foreground-muted leading-relaxed mt-1.5">
+                Colabora en proyectos open source impulsados por la comunidad.
+              </p>
+            </div>
+          </div>
+        </Card>
+
+        <Card hover>
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+              <Icon name="users" size="md" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-base font-semibold text-foreground">Eventos</h3>
+              <p class="text-sm text-foreground-muted leading-relaxed mt-1.5">
+                Meetups, conferencias y encuentros para la comunidad tech.
+              </p>
+            </div>
+          </div>
+        </Card>
+
+        <Card hover>
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+              <Icon name="message-square" size="md" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-base font-semibold text-foreground">Comunidad</h3>
+              <p class="text-sm text-foreground-muted leading-relaxed mt-1.5">
+                Canales para discusión, apoyo e intercambio de ideas.
+              </p>
+            </div>
+          </div>
+        </Card>
+
+        <Card hover>
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
+              <Icon name="briefcase" size="md" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="text-base font-semibold text-foreground">Oportunidades</h3>
+              <p class="text-sm text-foreground-muted leading-relaxed mt-1.5">
+                Compartimos ofertas de empleo y oportunidades profesionales.
+              </p>
+            </div>
+          </div>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-[var(--space-section-md)] bg-background-secondary border-t border-border">
+    <div class="mx-auto max-w-2xl px-6 text-center" data-reveal>
+      <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
+        ¿Quieres unirte?
+      </h2>
+      <p class="text-lg text-foreground-muted mb-8 text-balance">
+        Conéctate con nosotros en nuestras redes sociales y sé parte de ColombiaDevs.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
+        {siteConfig.socialLinks && siteConfig.socialLinks[0] && (
+          <Button size="lg" href={siteConfig.socialLinks[0]}>
+            <Icon name="github" size="sm" />
+            GitHub
+          </Button>
+        )}
+        {siteConfig.socialLinks && siteConfig.socialLinks[1] && (
+          <Button size="lg" variant="outline" href={siteConfig.socialLinks[1]}>
+            <Icon name="twitter" size="sm" />
+            Twitter
+          </Button>
+        )}
+        {siteConfig.socialLinks && siteConfig.socialLinks[2] && (
+          <Button size="lg" variant="outline" href={siteConfig.socialLinks[2]}>
+            <Icon name="linkedin" size="sm" />
+            LinkedIn
+          </Button>
+        )}
+      </div>
+    </div>
+  </section>
+</PageLayout>
